@@ -26,6 +26,13 @@ services:
       retries: 3
       start_period: 40s
 
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+
 volumes:
   uploads_data:
   results_data:

@@ -39,3 +39,4 @@ Dataset/
 # Jupyter
 .ipynb_checkpoints/
 *.mp4
+.env
