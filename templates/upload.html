@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,44 +11,163 @@
             from {
                 opacity: 0;
             }
+
             to {
                 opacity: 1;
             }
         }
-        
+
         .animate-fade-in {
             animation: fadeIn 0.6s ease-out forwards;
         }
-        
+
         .gradient-bg {
             background: linear-gradient(135deg, #EBF8FF 0%, #E0F2FE 50%, #DBEAFE 100%);
         }
-        
+
         .dropzone {
             border: 3px dashed #cbd5e1;
             transition: all 0.3s ease;
         }
-        
+
         .dropzone.dragover {
             border-color: #3b82f6;
             background-color: #eff6ff;
         }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 64px;
+            height: 64px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #3b82f6;
+            border-right-color: #14b8a6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 24px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loader-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #3b82f6, #14b8a6, #3b82f6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .loader-subtext {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-top: 8px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .loader-dots {
+            display: inline-flex;
+            gap: 4px;
+            margin-left: 4px;
+        }
+
+        .loader-dots span {
+            width: 6px;
+            height: 6px;
+            background: #64748b;
+            border-radius: 50%;
+            animation: pulse 1.4s ease-in-out infinite;
+        }
+
+        .loader-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loader-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
     </style>
 </head>
+
 <body class="gradient-bg min-h-screen">
-    
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text" id="loaderText">Analyzing MRI Scan</p>
+            <p class="loader-subtext">
+                Please wait while we process your image
+                <span class="loader-dots">
+                    <span></span><span></span><span></span>
+                </span>
+            </p>
+        </div>
+    </div>
+
+
     <nav class="bg-white shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-3">
                     <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
-                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+                    <span
+                        class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
                         AS MRI Diagnostic
                     </span>
                 </div>
                 <div class="flex items-center space-x-4">
+                    <a href="/history" class="px-4 py-2 text-blue-600 hover:text-blue-700 font-medium transition">
+                        History
+                    </a>
                     <span class="text-gray-600">{{ session.email }}</span>
                     <a href="/logout" class="px-4 py-2 text-red-600 hover:text-red-700 font-medium transition">
                         Logout
@@ -65,27 +185,30 @@
             </div>
 
             {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                        {% for message in messages %}
-                            <p class="text-red-600 text-sm">{{ message }}</p>
-                        {% endfor %}
-                    </div>
-                {% endif %}
+            {% if messages %}
+            <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+                {% for message in messages %}
+                <p class="text-red-600 text-sm">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
             {% endwith %}
 
             <div class="bg-white rounded-2xl shadow-xl p-8">
                 <form method="POST" action="/upload" enctype="multipart/form-data" id="uploadForm">
                     <div class="dropzone rounded-xl p-12 text-center mb-6" id="dropzone">
-                        <input type="file" name="mri_image" id="fileInput" accept=".png,.jpg,.jpeg" class="hidden" required>
-                        
+                        <input type="file" name="mri_image" id="fileInput" accept=".png,.jpg,.jpeg" class="hidden"
+                            required>
+
                         <div id="uploadPrompt">
-                            <svg class="w-20 h-20 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                            <svg class="w-20 h-20 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                             </svg>
                             <h3 class="text-xl font-semibold text-gray-700 mb-2">Drop your MRI image here</h3>
                             <p class="text-gray-500 mb-4">or click to browse</p>
-                            <button type="button" onclick="document.getElementById('fileInput').click()" 
+                            <button type="button" onclick="document.getElementById('fileInput').click()"
                                 class="px-6 py-3 bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-lg hover:from-blue-600 hover:to-teal-600 transition">
                                 Select File
                             </button>
@@ -93,37 +216,56 @@
                         </div>
 
                         <div id="filePreview" class="hidden">
-                            <img id="previewImage" src="" alt="Preview" class="max-w-md mx-auto rounded-lg shadow-lg mb-4">
+                            <img id="previewImage" src="" alt="Preview"
+                                class="max-w-md mx-auto rounded-lg shadow-lg mb-4">
                             <p id="fileName" class="text-gray-700 font-medium mb-4"></p>
-                            <button type="button" onclick="clearFile()" 
+                            <button type="button" onclick="clearFile()"
                                 class="text-red-600 hover:text-red-700 font-medium">
                                 Remove
                             </button>
                         </div>
                     </div>
 
-                    <div class="grid md:grid-cols-3 gap-6 mb-8">
-                        <div class="bg-blue-50 rounded-lg p-4 text-center">
-                            <svg class="w-8 h-8 text-blue-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                            <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
-                            <h4 class="font-semibold text-gray-800 mb-1">Binary Detection</h4>
-                            <p class="text-sm text-gray-600">AS Positive/Negative</p>
-                        </div>
-                        <div class="bg-teal-50 rounded-lg p-4 text-center">
-                            <svg class="w-8 h-8 text-teal-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                            </svg>
-                            <h4 class="font-semibold text-gray-800 mb-1">Stage Classification</h4>
-                            <p class="text-sm text-gray-600">Normal to Advanced</p>
-                        </div>
-                        <div class="bg-purple-50 rounded-lg p-4 text-center">
-                            <svg class="w-8 h-8 text-purple-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                            </svg>
-                            <h4 class="font-semibold text-gray-800 mb-1">Visualization</h4>
-                            <p class="text-sm text-gray-600">Grad-CAM & Segmentation</p>
+                            Select Configuration
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 rounded-xl p-5">
+                                <label for="seg_model"
+                                    class="block font-semibold text-blue-800 mb-2 text-sm uppercase tracking-wide">
+                                    Segmentation Model
+                                </label>
+                                <div class="relative">
+                                    <select name="seg_models" id="seg_model"
+                                        class="block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg shadow-sm">
+                                        {% for key, model in seg_models.items() %}
+                                        <option value="{{ key }}">{{ model.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="bg-teal-50 rounded-xl p-5">
+                                <label for="clf_model"
+                                    class="block font-semibold text-teal-800 mb-2 text-sm uppercase tracking-wide">
+                                    Classifier Model
+                                </label>
+                                <div class="relative">
+                                    <select name="clf_models" id="clf_model"
+                                        class="block w-full pl-3 pr-10 py-3 text-base border-gray-300 focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm rounded-lg shadow-sm">
+                                        {% for key, model in clf_models.items() %}
+                                        <option value="{{ key }}">{{ model.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -144,6 +286,18 @@
         const previewImage = document.getElementById('previewImage');
         const fileName = document.getElementById('fileName');
         const analyzeBtn = document.getElementById('analyzeBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const loaderText = document.getElementById('loaderText');
+
+        const loaderMessages = [
+            'Analyzing MRI Scan',
+            'Running AI Models',
+            'Detecting Anomalies',
+            'Generating Report'
+        ];
+        let messageIndex = 0;
+        let messageInterval;
 
         fileInput.addEventListener('change', handleFileSelect);
 
@@ -193,7 +347,46 @@
             filePreview.classList.add('hidden');
             analyzeBtn.disabled = true;
         }
+
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            loadingOverlay.classList.add('active');
+            analyzeBtn.disabled = true;
+
+            messageIndex = 0;
+            messageInterval = setInterval(() => {
+                messageIndex = (messageIndex + 1) % loaderMessages.length;
+                loaderText.textContent = loaderMessages[messageIndex];
+            }, 3000);
+
+            try {
+                const formData = new FormData(uploadForm);
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                clearInterval(messageInterval);
+
+                if (response.redirected) {
+                    window.location.href = response.url;
+                } else if (response.ok) {
+                    window.location.href = '/upload';
+                } else {
+                    loadingOverlay.classList.remove('active');
+                    analyzeBtn.disabled = false;
+                    alert('Analysis failed. Please try again.');
+                }
+            } catch (err) {
+                clearInterval(messageInterval);
+                loadingOverlay.classList.remove('active');
+                analyzeBtn.disabled = false;
+                alert('Network error. Please check your connection and try again.');
+            }
+        });
     </script>
 
 </body>
+
 </html>

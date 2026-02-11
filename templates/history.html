@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan History - AS MRI Diagnostic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #EBF8FF 0%, #E0F2FE 50%, #DBEAFE 100%);
+    }
+
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+
+  <nav class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center space-x-3">
+          <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+            AS MRI Diagnostic
+          </span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="/upload" class="px-4 py-2 text-blue-600 hover:text-blue-700 font-medium transition">
+            New Analysis
+          </a>
+          <span class="text-gray-600">{{ session.email }}</span>
+          <a href="/logout" class="px-4 py-2 text-red-600 hover:text-red-700 font-medium transition">
+            Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex justify-between items-center mb-10">
+      <div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Scan History</h1>
+        <p class="text-lg text-gray-600">Your previous MRI analysis results</p>
+      </div>
+      <a href="/upload"
+        class="px-6 py-3 bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-teal-600 transition shadow-lg">
+        + New Scan
+      </a>
+    </div>
+
+    {% if predictions %}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for pred in predictions %}
+      <a href="/results/{{ pred.uuid }}"
+        class="animate-fade-in card-hover bg-white rounded-2xl shadow-md overflow-hidden block"
+        style="animation-delay: {{ loop.index0 * 0.08 }}s">
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <span
+              class="px-3 py-1 text-xs font-semibold rounded-full
+                            {% if pred.as_status == 'AS Positive' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+              {{ pred.as_status }}
+            </span>
+            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-700">
+              {{ pred.stage }}
+            </span>
+          </div>
+
+          <div class="space-y-3 mb-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-500">Detection Confidence</span>
+                <span class="font-semibold text-gray-800">{{ pred.confidence }}%</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2">
+                <div class="bg-gradient-to-r from-blue-500 to-teal-500 h-2 rounded-full"
+                  style="width: {{ pred.confidence }}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="text-gray-500">Stage Confidence</span>
+                <span class="font-semibold text-gray-800">{{ pred.stage_confidence }}%</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2">
+                <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full"
+                  style="width: {{ pred.stage_confidence }}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+            <span class="text-xs text-gray-400">{{ pred.timestamp }}</span>
+            <span class="text-sm text-blue-600 font-medium flex items-center">
+              View Details
+              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-20">
+      <svg class="w-20 h-20 text-gray-300 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+      </svg>
+      <h2 class="text-2xl font-semibold text-gray-400 mb-2">No scans yet</h2>
+      <p class="text-gray-400 mb-8">Upload your first MRI scan to get started</p>
+      <a href="/upload"
+        class="px-8 py-3 bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-teal-600 transition shadow-lg">
+        Upload MRI Scan
+      </a>
+    </div>
+    {% endif %}
+  </div>
+
+</body>
+
+</html>
