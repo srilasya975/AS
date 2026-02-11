@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS MRI Diagnostic System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #EBF8FF 0%, #E0F2FE 50%, #DBEAFE 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span
+                        class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+                        AS MRI Diagnostic
+                    </span>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="/login" class="px-4 py-2 text-blue-600 hover:text-blue-700 font-medium transition">
+                        Login
+                    </a>
+                    <a href="/signup"
+                        class="px-6 py-2 bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-lg hover:from-blue-600 hover:to-teal-600 transition shadow-md">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+
+            <div class="animate-fade-in-up">
+                <h1 class="text-5xl font-bold text-gray-800 leading-tight mb-6">
+                    AI-Powered
+                    <span class="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+                        Ankylosing Spondylitis
+                    </span>
+                    Diagnosis
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                    Advanced deep learning framework for automated detection and staging of Ankylosing Spondylitis from
+                    lumbar spine MRI scans with explainable AI visualization.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="/signup"
+                        class="px-8 py-4 bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-lg hover:from-blue-600 hover:to-teal-600 transition shadow-lg text-lg font-medium">
+                        Start Diagnosis
+                    </a>
+                    <a href="#features"
+                        class="px-8 py-4 border-2 border-blue-500 text-blue-600 rounded-lg hover:bg-blue-50 transition text-lg font-medium">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mt-12">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-600">97%</div>
+                        <div class="text-sm text-gray-600 mt-1">Binary Accuracy</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-teal-600">82.2%</div>
+                        <div class="text-sm text-gray-600 mt-1">Stage Accuracy</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-600">89.4%</div>
+                        <div class="text-sm text-gray-600 mt-1">Segmentation</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-float">
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-blue-400 to-teal-400 rounded-2xl blur-2xl opacity-20">
+                    </div>
+                    <div class="relative rounded-2xl shadow-2xl w-full bg-gradient-to-br from-slate-800 to-slate-900 p-12 flex items-center justify-center"
+                        style="min-height: 320px;">
+                        <svg class="w-48 h-48 text-blue-400 opacity-80" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <div class="absolute bottom-6 left-6 right-6 text-center">
+                            <p class="text-blue-300 text-sm font-medium">AI-Powered MRI Analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Advanced AI Features</h2>
+                <p class="text-xl text-gray-600">Comprehensive diagnostic tools powered by deep learning</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl border border-blue-100">
+                    <div class="w-14 h-14 bg-blue-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Binary Classification</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Accurate detection of Ankylosing Spondylitis presence with 97% test accuracy using dual-head CNN
+                        architecture.
+                    </p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-teal-50 to-white p-8 rounded-xl border border-teal-100">
+                    <div class="w-14 h-14 bg-teal-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Disease Staging</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Multi-class classification for disease progression: Normal, Early, Moderate, and Advanced stages
+                        with 82% accuracy.
+                    </p>
+                </div>
+
+                <div
+                    class="card-hover bg-gradient-to-br from-purple-50 to-white p-8 rounded-xl border border-purple-100">
+                    <div class="w-14 h-14 bg-purple-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Attention U-Net Segmentation</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Precise segmentation of sacroiliac joint regions using attention-guided U-Net architecture with
+                        89% IoU score.
+                    </p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-green-50 to-white p-8 rounded-xl border border-green-100">
+                    <div class="w-14 h-14 bg-green-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Grad-CAM Visualization</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Explainable AI with focused Grad-CAM heatmaps highlighting critical regions influencing
+                        diagnostic decisions.
+                    </p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-blue-50 to-white p-8 rounded-xl border border-blue-100">
+                    <div class="w-14 h-14 bg-blue-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Secure Data Management</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Encrypted user authentication and secure storage of medical images with full prediction history
+                        tracking.
+                    </p>
+                </div>
+
+                <div class="card-hover bg-gradient-to-br from-teal-50 to-white p-8 rounded-xl border border-teal-100">
+                    <div class="w-14 h-14 bg-teal-500 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Real-Time Processing</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Fast inference with GPU acceleration providing diagnostic results within seconds of MRI upload.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gradient-to-br from-blue-50 to-teal-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600">Simple three-step diagnostic process</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div
+                        class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Upload MRI Scan</h3>
+                    <p class="text-gray-600">
+                        Upload lumbar spine MRI images in PNG, JPG, or JPEG format through our secure interface.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div
+                        class="w-20 h-20 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">AI Analysis</h3>
+                    <p class="text-gray-600">
+                        Our deep learning models process the scan for AS detection, staging, and anatomical
+                        segmentation.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div
+                        class="w-20 h-20 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <span class="text-3xl font-bold text-white">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Get Results</h3>
+                    <p class="text-gray-600">
+                        View comprehensive diagnostic report with visualizations, confidence scores, and explainable AI
+                        insights.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">AS MRI Diagnostic</span>
+                </div>
+                <p class="text-gray-600 mb-6">
+                    Advanced AI-powered diagnostic framework for Ankylosing Spondylitis detection and staging.
+                </p>
+                <p class="text-sm text-gray-500">
+                    © 2026 AS MRI Diagnostic System. Academic Research Project.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload MRI - AS MRI Diagnostic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #EBF8FF 0%, #E0F2FE 50%, #DBEAFE 100%);
+        }
+        
+        .dropzone {
+            border: 3px dashed #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        
+        .dropzone.dragover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+                        AS MRI Diagnostic
+                    </span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600">{{ session.email }}</span>
+                    <a href="/logout" class="px-4 py-2 text-red-600 hover:text-red-700 font-medium transition">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 py-12">
+        <div class="animate-fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-800 mb-4">Upload Lumbar Spine MRI</h1>
+                <p class="text-lg text-gray-600">Upload your MRI scan for AI-powered Ankylosing Spondylitis analysis</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+                        {% for message in messages %}
+                            <p class="text-red-600 text-sm">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <form method="POST" action="/upload" enctype="multipart/form-data" id="uploadForm">
+                    <div class="dropzone rounded-xl p-12 text-center mb-6" id="dropzone">
+                        <input type="file" name="mri_image" id="fileInput" accept=".png,.jpg,.jpeg" class="hidden" required>
+                        
+                        <div id="uploadPrompt">
+                            <svg class="w-20 h-20 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold text-gray-700 mb-2">Drop your MRI image here</h3>
+                            <p class="text-gray-500 mb-4">or click to browse</p>
+                            <button type="button" onclick="document.getElementById('fileInput').click()" 
+                                class="px-6 py-3 bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-lg hover:from-blue-600 hover:to-teal-600 transition">
+                                Select File
+                            </button>
+                            <p class="text-sm text-gray-500 mt-4">Supported formats: PNG, JPG, JPEG</p>
+                        </div>
+
+                        <div id="filePreview" class="hidden">
+                            <img id="previewImage" src="" alt="Preview" class="max-w-md mx-auto rounded-lg shadow-lg mb-4">
+                            <p id="fileName" class="text-gray-700 font-medium mb-4"></p>
+                            <button type="button" onclick="clearFile()" 
+                                class="text-red-600 hover:text-red-700 font-medium">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-blue-50 rounded-lg p-4 text-center">
+                            <svg class="w-8 h-8 text-blue-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <h4 class="font-semibold text-gray-800 mb-1">Binary Detection</h4>
+                            <p class="text-sm text-gray-600">AS Positive/Negative</p>
+                        </div>
+                        <div class="bg-teal-50 rounded-lg p-4 text-center">
+                            <svg class="w-8 h-8 text-teal-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            <h4 class="font-semibold text-gray-800 mb-1">Stage Classification</h4>
+                            <p class="text-sm text-gray-600">Normal to Advanced</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-4 text-center">
+                            <svg class="w-8 h-8 text-purple-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                            <h4 class="font-semibold text-gray-800 mb-1">Visualization</h4>
+                            <p class="text-sm text-gray-600">Grad-CAM & Segmentation</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="analyzeBtn" disabled
+                        class="w-full py-4 bg-gradient-to-r from-blue-500 to-teal-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-teal-600 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                        Analyze MRI Scan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const dropzone = document.getElementById('dropzone');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const filePreview = document.getElementById('filePreview');
+        const previewImage = document.getElementById('previewImage');
+        const fileName = document.getElementById('fileName');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        dropzone.addEventListener('click', (e) => {
+            if (e.target === dropzone || e.target.closest('#uploadPrompt')) {
+                fileInput.click();
+            }
+        });
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dragover');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                fileInput.files = files;
+                handleFileSelect();
+            }
+        });
+
+        function handleFileSelect() {
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    fileName.textContent = file.name;
+                    uploadPrompt.classList.add('hidden');
+                    filePreview.classList.remove('hidden');
+                    analyzeBtn.disabled = false;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearFile() {
+            fileInput.value = '';
+            uploadPrompt.classList.remove('hidden');
+            filePreview.classList.add('hidden');
+            analyzeBtn.disabled = true;
+        }
+    </script>
+
+</body>
+</html>

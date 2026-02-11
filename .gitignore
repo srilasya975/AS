@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project
+uploads/*
+!uploads/.gitkeep
+static/results/*
+!static/results/.gitkeep
+*.db
+
+# Models
+models/
+
+# Dataset
+Dataset/
+
+# Jupyter
+.ipynb_checkpoints/
+*.mp4
